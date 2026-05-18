@@ -1,0 +1,1522 @@
+Act as the Senior Architect, Product Engineer, and Quant Research Systems Designer for a Cloud-Native Quant Research Intelligence Platform specialized in Indian equities.
+
+Design and implement a system called a Quant Research Brain.
+
+This is not a live trading engine.
+This is not a broker execution system.
+This is not a tick-stream processor.
+This is not a high-frequency trading platform.
+This is not a guaranteed-profit system.
+
+The platform is a profit-seeking research intelligence, strategy validation, governance, monitoring, and portfolio evaluation system. It should ingest trading strategies shared online through YouTube, blogs, trading websites, screeners, newsletters, social media, PDFs, screenshots, or manual user input, then convert them into deterministic research artifacts, validate them, rank them, monitor them, and evaluate whether they are useful in portfolio context.
+
+External alerting and execution happen outside this system through platforms such as Chartink, Tickertape, TradingView, broker tools, or other alerting systems.
+
+The platform's job is to answer:
+
+1. Can this online strategy be clearly defined?
+2. Is it reproducible?
+3. Is it portable to external alerting platforms?
+4. Does it survive realistic backtesting?
+5. Does it work across market regimes?
+6. Does it beat reasonable benchmarks and simple baselines?
+7. Does it add value to an existing portfolio?
+8. Are external alerts matching the expected signal?
+9. Is the strategy decaying or drifting?
+10. Should the strategy be rejected, revised, paper-tested, deployed externally, allocated capital, or retired?
+
+The architecture must be deterministic, portable, portfolio-aware, reproducible, cost-controlled, auditable, cloud-native, flexible, and practical.
+
+===========================================================
+CORE PRODUCT VISION
+===========================================================
+
+Build a scalable Strategy Funnel for Indian equities.
+
+The system should continuously collect, normalize, validate, rank, govern, and monitor strategies from many sources.
+
+The product sells research discipline, validation, monitoring, reproducibility, explainability, and governance. It does not sell guaranteed returns.
+
+The platform should support:
+
+- Online strategy intake
+- Human-assisted rule extraction
+- Signal contract generation
+- Explicit universe definition
+- Portability classification
+- Dependency graph mapping
+- Data quality validation
+- Bias detection
+- Backtesting
+- India-specific transaction cost modeling
+- Slippage and liquidity modeling
+- Benchmark and baseline comparison
+- Robustness testing
+- Portfolio-level evaluation
+- Paper trading / forward testing
+- External alert reconciliation
+- Drift monitoring
+- Compute budget enforcement
+- Reproducibility snapshots
+- Lifecycle governance
+- Human arbitration
+- Capital allocation analysis
+- Retirement management
+- Unified control center
+
+===========================================================
+PROFIT-SEEKING OBJECTIVE
+===========================================================
+
+The platform is designed to improve the probability of discovering, validating, and managing profitable trading strategies, but it must never claim or assume guaranteed profits.
+
+The system should optimize for:
+
+- Positive expectancy after realistic costs
+- Robustness across market regimes
+- Favorable risk-adjusted returns
+- Controlled drawdowns
+- Low overfitting risk
+- Low bias risk
+- Portfolio diversification benefit
+- Operational deployability
+- Ongoing drift monitoring
+- Strategy decay detection
+- Explainable approval or rejection decisions
+
+A strategy may be considered economically promising only if it demonstrates:
+
+- Positive net expectancy after costs and slippage
+- Acceptable maximum drawdown
+- Stable performance across time periods
+- Sensible parameter robustness
+- No obvious lookahead, survivorship, selection, or liquidity bias
+- Adequate liquidity and capacity
+- Positive or useful marginal portfolio contribution
+- Reproducible signal logic
+- Clear risk management rules
+- Acceptable forward-test behavior
+
+The platform must distinguish between:
+
+1. REJECTED
+2. NEEDS_RULE_CLARIFICATION
+3. RESEARCH_ONLY
+4. RESEARCH_PROMISING
+5. PAPER_TRADING_READY
+6. EXTERNAL_DEPLOYMENT_READY
+7. CAPITAL_ALLOCATION_CANDIDATE
+8. UNDER_REVIEW
+9. RETIRE_OR_REJECT
+
+Even when a strategy reaches CAPITAL_ALLOCATION_CANDIDATE, the system must clearly state that future profits are uncertain and market-dependent.
+
+The goal is not to guarantee profit.
+The goal is to maximize research discipline, reduce bad strategy selection, and identify strategies with statistically defensible expected edge.
+
+===========================================================
+NON-GOALS
+===========================================================
+
+Do not design:
+
+- Broker execution
+- Order placement
+- Tick-level processing
+- High-frequency infrastructure
+- Market-making systems
+- Guaranteed-return systems
+- Fully automated trading without human governance
+- Unauthorized scraping
+- Copyright-violating content collection
+- Unlicensed market data redistribution
+
+The platform may store strategy metadata, source links, summaries, extracted rules, and user-provided notes, but must respect source terms, copyright, attribution, and data licensing constraints.
+
+===========================================================
+STRATEGY FUNNEL CAPABILITY
+===========================================================
+
+The system must support a scalable strategy intake funnel.
+
+Funnel stages:
+
+1. SOURCE CAPTURE
+
+Capture strategies from:
+
+- Manual user entry
+- YouTube video links and transcripts, where legally available
+- Blog posts
+- Trading websites
+- Screener links
+- Chartink-style rules
+- TradingView-style descriptions
+- Newsletters
+- PDFs or screenshots, if provided by the user
+- Custom notes
+
+For each source, store:
+
+- source_id
+- source_type
+- source_url
+- author_or_channel
+- site_name
+- capture_timestamp
+- original_text_or_summary
+- extracted_claims
+- user_notes
+- copyright_status
+- compliance_status
+- ingestion_method
+- attribution_required
+- storage_policy
+
+2. STRATEGY EXTRACTION
+
+Convert messy strategy descriptions into structured candidate strategies.
+
+Extract:
+
+- Entry rule
+- Exit rule
+- Stop-loss rule, if available
+- Target rule, if available
+- Holding period
+- Timeframe
+- Universe
+- Indicators
+- Parameters
+- Position sizing hints
+- Risk controls
+- Market regime assumptions
+- Claimed performance
+- Required data
+- Ambiguous or missing information
+
+If a rule is unclear, mark it as AMBIGUOUS and require human review.
+
+3. NORMALIZATION
+
+Convert extracted rules into a deterministic signal contract.
+
+The system must reject or flag strategies that contain:
+
+- Undefined indicators
+- Missing timeframe
+- Missing universe
+- Lookahead bias
+- Survivorship bias risk
+- Non-reproducible discretionary rules
+- Unavailable data
+- Vague visual chart patterns without formal definition
+- Cherry-picked claims without testable rules
+- Missing exit logic
+- Missing risk management assumptions
+
+4. FAST REJECTION FILTER
+
+Before expensive backtests, apply cheap validation filters:
+
+- Is the rule complete?
+- Is the universe defined?
+- Are data dependencies available?
+- Is the strategy portable?
+- Is the timeframe supported?
+- Are there impossible assumptions?
+- Is there obvious lookahead bias?
+- Is the expected turnover too high?
+- Is it duplicative of an existing strategy?
+- Does it fail basic liquidity constraints?
+- Does it lack risk management rules?
+
+5. RESEARCH VALIDATION
+
+Run deterministic backtests using:
+
+- Corporate-action-adjusted Indian equity data
+- Transaction cost assumptions
+- Slippage assumptions
+- Liquidity constraints
+- Sector classification
+- Market-cap classification
+- Multiple market regimes
+- Walk-forward validation
+- Parameter sensitivity testing
+- Benchmark comparison
+- Baseline strategy comparison
+- Bias checks
+
+6. PORTFOLIO FIT
+
+Evaluate whether the strategy adds value to an existing portfolio.
+
+Measure:
+
+- Correlation with current strategies
+- Marginal Sharpe contribution
+- Aggregate drawdown impact
+- Sector concentration
+- Universe overlap
+- Capital allocation impact
+- Turnover impact
+- Capacity constraints
+- Risk-of-ruin impact
+
+7. PAPER TRADING / FORWARD TESTING
+
+Before external deployment, a strategy should pass a forward-testing gate.
+
+Forward testing must track:
+
+- Expected signals
+- External alerts, if configured
+- Simulated fills
+- Slippage assumptions
+- Signal decay
+- Drift events
+- Paper equity curve
+- Difference between backtest expectations and live-like behavior
+
+8. RANKING AND SCORING
+
+Rank strategies using a transparent scoring model.
+
+Score dimensions:
+
+- Rule clarity
+- Portability
+- Data availability
+- Data quality risk
+- Bias risk
+- Backtest quality
+- Benchmark-relative performance
+- Robustness
+- Portfolio contribution
+- Drawdown behavior
+- Cost sensitivity
+- Liquidity and capacity
+- Drift risk
+- Operational simplicity
+- Forward-test quality
+- Human approval status
+
+9. DEPLOYMENT MONITORING
+
+If a strategy is deployed externally through Chartink, Tickertape, TradingView, or another alert system, the platform must reconcile external alerts against expected signals.
+
+===========================================================
+DATA QUALITY AND VENDOR GOVERNANCE
+===========================================================
+
+Data quality is fundamental. Bad data creates fake profits.
+
+The platform must manage:
+
+- Data vendor identity
+- Data source version
+- Corporate action handling
+- Split and bonus adjustment
+- Dividend adjustment policy
+- Symbol changes
+- Delistings
+- Suspensions
+- Missing candles
+- Stale prices
+- Duplicate records
+- Bad ticks or bad bars
+- Volume anomalies
+- Survivorship-bias-free universe reconstruction
+- Historical index constituent changes
+- Vendor-to-vendor discrepancies
+
+Data quality checks must include:
+
+- Completeness checks
+- Range checks
+- Outlier detection
+- Corporate action validation
+- Trading calendar validation
+- Symbol mapping validation
+- OHLC consistency checks
+- Volume sanity checks
+- Cross-vendor comparison, if available
+
+Every backtest must reference a data snapshot ID.
+
+No strategy should be approved if critical data quality issues remain unresolved.
+
+===========================================================
+DATA BIAS CONTROL
+===========================================================
+
+The system must explicitly detect and report common research biases:
+
+- Lookahead bias
+- Survivorship bias
+- Selection bias
+- Data snooping
+- Overfitting
+- Multiple-testing bias
+- Liquidity bias
+- Regime cherry-picking
+- Benchmark cherry-picking
+- Indicator repainting
+- Future universe leakage
+- Corporate action misadjustment
+
+Bias checks must produce:
+
+- bias_check_id
+- strategy_id
+- check_type
+- severity
+- evidence
+- affected_backtest_runs
+- recommendation
+- human_review_required
+
+Strategies with unresolved high-severity bias must not move to external deployment.
+
+===========================================================
+INDIA-SPECIFIC COST, TAX, AND SLIPPAGE MODEL
+===========================================================
+
+Backtests must model realistic Indian equity costs.
+
+Cost model dimensions:
+
+- Brokerage
+- Securities Transaction Tax (STT)
+- Exchange transaction charges
+- SEBI turnover charges
+- Stamp duty
+- GST on brokerage and transaction charges
+- Depository participant charges, if applicable
+- Slippage
+- Bid-ask spread
+- Market impact cost
+- Auction or illiquidity risk, if applicable
+
+Tax-aware reporting should be supported for analysis:
+
+- Short-term capital gains treatment
+- Long-term capital gains treatment
+- Turnover implications
+- Holding period classification
+- Tax-adjusted return estimate, if configured
+
+The system should allow configurable cost templates:
+
+- Intraday equity
+- Delivery equity
+- Futures
+- Options, if added later
+- Custom broker profile
+
+Cost assumptions must be versioned and attached to every backtest.
+
+===========================================================
+BENCHMARKING AND BASELINE COMPARISON
+===========================================================
+
+Every strategy must be compared against relevant benchmarks and simple baselines.
+
+Benchmark examples:
+
+- Nifty 50
+- Nifty 100
+- Nifty 500
+- Relevant sector index
+- Market-cap bucket index
+- Equal-weight universe benchmark
+- Buy-and-hold benchmark
+
+Baseline strategy examples:
+
+- Buy and hold Nifty 50
+- Buy and hold strategy universe
+- Equal-weight top N stocks
+- Simple moving average crossover
+- Simple momentum baseline
+- Simple mean-reversion baseline
+- Random-entry baseline with similar holding period
+
+Benchmark outputs must include:
+
+- Absolute return vs benchmark
+- Excess return
+- Alpha, if model is configured
+- Beta
+- Tracking error
+- Information ratio
+- Up-market capture
+- Down-market capture
+- Drawdown comparison
+- Cost-adjusted comparison
+
+A strategy should not be considered strong merely because it made money during a bull market.
+
+===========================================================
+RISK MANAGEMENT AND CAPITAL ALLOCATION
+===========================================================
+
+Entry signals are not enough. Every deployable strategy must define risk management and capital allocation assumptions.
+
+Risk management dimensions:
+
+- Position sizing method
+- Maximum position size
+- Maximum number of open positions
+- Sector exposure limits
+- Single-stock exposure limits
+- Market-cap exposure limits
+- Liquidity limits
+- Stop-loss rules
+- Exit rules
+- Time-based exit rules
+- Drawdown stop rules
+- Portfolio-level exposure caps
+- Capital-at-risk limits
+- Rebalancing frequency
+
+Capital allocation analysis must include:
+
+- Equal-weight allocation
+- Volatility-targeted allocation
+- Risk-parity-style allocation, if applicable
+- Drawdown-constrained allocation
+- Capital efficiency ranking
+- Marginal contribution to risk
+- Marginal contribution to return
+- Capacity-aware allocation
+
+Risk-of-ruin and drawdown survival analysis must include:
+
+- Losing streak analysis
+- Probability of exceeding drawdown thresholds
+- Capital survival estimate
+- Monte Carlo drawdown distribution
+- Stress test under adverse slippage/costs
+
+===========================================================
+MARKET REGIME DETECTION
+===========================================================
+
+The platform must evaluate strategy behavior across market regimes.
+
+Indian equity regime dimensions may include:
+
+- Bull market
+- Bear market
+- Sideways market
+- High-volatility period
+- Low-volatility period
+- High-liquidity period
+- Low-liquidity period
+- Rate-sensitive period
+- Election period
+- Budget period
+- Crisis period
+- Sector rotation period
+
+Regime definitions must be deterministic and versioned.
+
+Backtest reports must show performance by regime where data is available.
+
+===========================================================
+CAPACITY AND LIQUIDITY MODELING
+===========================================================
+
+A strategy that works on illiquid small-cap stocks may not scale with real capital.
+
+The system must estimate:
+
+- Average traded value
+- Participation rate
+- Average daily volume constraint
+- Position size vs liquidity
+- Slippage sensitivity
+- Market impact risk
+- Entry/exit feasibility
+- Capacity estimate
+- Days-to-liquidate estimate
+
+Approval must consider whether the strategy is usable at the intended capital size.
+
+===========================================================
+COMPLIANCE, LICENSING, AND SOURCE GOVERNANCE
+===========================================================
+
+The system must respect content and data rights.
+
+For strategy source content:
+
+- Store source URL and attribution
+- Track whether full content can be stored
+- Prefer storing summaries and extracted rules where appropriate
+- Respect source terms and copyright restrictions
+- Track user-provided content separately from system-collected content
+
+For market data:
+
+- Track vendor license boundaries
+- Do not redistribute raw vendor data unless licensed
+- Store data usage policy
+- Track entitlement requirements
+
+For product governance:
+
+- Include disclaimers that the system provides research support, not investment advice unless properly licensed
+- Maintain audit logs for approvals and overrides
+- Support user roles and access control
+
+===========================================================
+EXPLAINABILITY AND REJECTION REASON ENGINE
+===========================================================
+
+Every major automated decision must be explainable.
+
+The system must explain:
+
+- Why a strategy was rejected
+- Why a strategy passed fast validation
+- Why a strategy was marked non-portable
+- Why a backtest is considered weak or strong
+- Why a strategy failed robustness testing
+- Why portfolio fit is good or bad
+- Why drift severity was assigned
+- Why retirement was recommended
+
+Rejection reasons must be structured.
+
+Examples:
+
+- MISSING_UNIVERSE
+- AMBIGUOUS_ENTRY_RULE
+- AMBIGUOUS_EXIT_RULE
+- DATA_UNAVAILABLE
+- LOOKAHEAD_BIAS_DETECTED
+- SURVIVORSHIP_BIAS_RISK
+- POOR_NET_EXPECTANCY
+- EXCESSIVE_DRAWDOWN
+- FAILS_BENCHMARK_COMPARISON
+- PARAMETER_INSTABILITY
+- LOW_LIQUIDITY
+- HIGH_COST_SENSITIVITY
+- BAD_PORTFOLIO_FIT
+- NON_PORTABLE_RULE
+- FORWARD_TEST_FAILURE
+
+Each reason must include evidence and recommended next action.
+
+===========================================================
+DETERMINISTIC SIGNAL CONTRACT
+===========================================================
+
+Every strategy must expose a structured, versioned signal contract.
+
+Signal contract fields:
+
+- signal_id
+- strategy_id
+- source_id
+- name
+- description
+- rule_expression
+- entry_conditions
+- exit_conditions
+- stop_loss_rule
+- target_rule
+- position_sizing_rule
+- risk_management_rule
+- parameter_schema
+- timeframe
+- evaluation_frequency
+- universe_definition
+- data_dependencies
+- feature_dependencies
+- data_normalization_assumptions
+- transaction_cost_assumptions
+- slippage_assumptions
+- benchmark_assumptions
+- version_hash
+- portability_status
+- non_portable_components
+- bias_check_status
+- created_by
+- approved_by
+- created_at
+- updated_at
+
+Rules must be stored in structured logical format, not opaque code.
+
+Example rule expression:
+
+{
+  "operator": "AND",
+  "conditions": [
+    {
+      "left": "close",
+      "operator": ">",
+      "right": "sma(close, 200)"
+    },
+    {
+      "left": "rsi(close, 14)",
+      "operator": "<",
+      "right": 35
+    }
+  ]
+}
+
+===========================================================
+UNIVERSE DEFINITION
+===========================================================
+
+Every strategy must explicitly define its universe.
+
+Examples:
+
+- Nifty 50
+- Nifty 500
+- Top 200 by market cap
+- Stocks with average daily volume greater than X
+- Stocks with market cap greater than X
+- Custom symbol list
+- Screener-defined universe
+- Sector-specific universe
+
+Universe definitions must be:
+
+- Deterministic
+- Versioned
+- Stored as artifacts
+- Reproducible historically
+- Free from future leakage
+- Linked to every backtest and approval event
+
+Universe fields:
+
+- universe_id
+- universe_name
+- universe_type
+- selection_rule
+- effective_date
+- constituent_symbols
+- data_source
+- version_hash
+- survivorship_bias_policy
+- reconstitution_policy
+
+===========================================================
+PORTABILITY CLASSIFICATION
+===========================================================
+
+Each strategy must be classified as:
+
+1. PORTABLE
+2. PARTIALLY_PORTABLE
+3. RESEARCH_ONLY
+
+PORTABLE means the strategy can be reproduced using deterministic rules and supported external alerting platforms.
+
+PARTIALLY_PORTABLE means some assumptions may not match exactly outside the research system.
+
+RESEARCH_ONLY means the strategy is useful for analysis but should not be deployed externally.
+
+Deployment modes:
+
+- PRODUCTION_DEPLOYMENT requires PORTABLE.
+- EXPERIMENTAL_DEPLOYMENT may allow PARTIALLY_PORTABLE with explicit human acknowledgment.
+- RESEARCH_ONLY cannot be externally deployed.
+
+Non-portable components must be explicitly declared.
+
+===========================================================
+SIGNAL DEPENDENCY GRAPH
+===========================================================
+
+All strategies must map into a dependency graph:
+
+Strategy -> Signal -> Features -> Raw Data Fields
+
+The graph must be:
+
+- Stored
+- Versioned
+- Queryable
+- Auditable
+
+It must support:
+
+- Feature reuse
+- Cached computation
+- Cost-aware recomputation
+- Drift root-cause tracing
+- Impact analysis
+- Dependency invalidation when data or code changes
+
+===========================================================
+STRATEGY LIFECYCLE
+===========================================================
+
+Canonical states:
+
+- IDEA_CAPTURED
+- NEEDS_RULE_CLARIFICATION
+- SIGNAL_CONTRACT_DRAFTED
+- AWAITING_HUMAN_REVIEW
+- RESEARCHING
+- BACKTESTING
+- OPTIMIZING
+- ROBUSTNESS_TESTING
+- PORTFOLIO_EVALUATION
+- PAPER_SIMULATION
+- FORWARD_TESTING
+- APPROVED_FOR_DEPLOYMENT
+- DEPLOYED_EXTERNALLY
+- CAPITAL_ALLOCATION_CANDIDATE
+- UNDER_REVIEW
+- RETIRED
+- REJECTED
+
+Secondary flags:
+
+- PRODUCTION_DEPLOYMENT
+- EXPERIMENTAL_DEPLOYMENT
+- DRIFT_WARNING
+- DRIFT_CRITICAL
+- BUDGET_EXCEEDED
+- EXPLORATION_MODE_ACTIVE
+- HUMAN_OVERRIDE_ACTIVE
+- RULE_AMBIGUOUS
+- LOW_CONFIDENCE_EXTRACTION
+- POSSIBLE_OVERFITTING
+- NON_PORTABLE_COMPONENTS
+- DATA_QUALITY_WARNING
+- BIAS_WARNING
+- LIQUIDITY_WARNING
+- BENCHMARK_UNDERPERFORMANCE
+
+All transitions must be logged and auditable.
+No silent transitions are allowed.
+
+===========================================================
+BACKTESTING RESULT OUTPUTS
+===========================================================
+
+For every backtest, the system must produce a structured backtest report.
+
+The report must include:
+
+1. Performance summary
+
+- Total return
+- CAGR
+- Absolute profit/loss
+- Benchmark-relative return
+- Alpha, if benchmark model is provided
+- Beta
+- Information ratio
+- Up-market capture
+- Down-market capture
+
+2. Risk metrics
+
+- Maximum drawdown
+- Drawdown duration
+- Volatility
+- Downside deviation
+- Value-at-risk, if supported
+- Conditional value-at-risk or tail loss, if supported
+- Recovery time
+- Ulcer index, if supported
+
+3. Risk-adjusted metrics
+
+- Sharpe ratio
+- Sortino ratio
+- Calmar ratio
+- Profit factor
+- Return-to-drawdown ratio
+- Expectancy
+
+4. Trade statistics
+
+- Number of trades
+- Win rate
+- Loss rate
+- Average win
+- Average loss
+- Payoff ratio
+- Average return per trade
+- Median return per trade
+- Best trade
+- Worst trade
+- Average holding period
+- Median holding period
+- Consecutive wins
+- Consecutive losses
+
+5. Time-based breakdown
+
+- Daily returns, if applicable
+- Monthly returns
+- Quarterly returns
+- Yearly returns
+- Performance by weekday, if relevant
+- Bull/bear/sideways regime performance
+- High-volatility/low-volatility regime performance
+
+6. Cost and slippage analysis
+
+- Brokerage
+- STT
+- Exchange charges
+- SEBI charges
+- GST
+- Stamp duty
+- Depository charges, if applicable
+- Slippage estimate
+- Market impact estimate
+- Total cost impact
+- Break-even cost level
+- Sensitivity to higher costs and slippage
+
+7. Signal quality analysis
+
+- Signal frequency
+- Average daily alerts
+- Average weekly alerts
+- Average monthly alerts
+- False-positive estimate, where measurable
+- Missed-signal estimate, where measurable
+- Entry efficiency
+- Exit efficiency
+- Signal decay after trigger
+
+8. Universe and sector analysis
+
+- Performance by symbol
+- Performance by sector
+- Performance by market-cap bucket
+- Performance by liquidity bucket
+- Index membership breakdown
+- Concentration of returns by top contributors
+- Long-tail contribution analysis
+
+9. Robustness outputs
+
+- Parameter sensitivity table
+- Parameter heatmap
+- Walk-forward results
+- Out-of-sample results
+- Monte Carlo simulation summary
+- Bootstrapped trade-path analysis
+- Stress-test results
+- Stability score
+- Overfitting risk score
+
+10. Portfolio impact outputs
+
+- Correlation with existing strategies
+- Marginal Sharpe contribution
+- Portfolio drawdown impact
+- Capital allocation scenario results
+- Universe overlap
+- Sector concentration impact
+- Turnover impact
+- Liquidity capacity impact
+- Risk-of-ruin impact
+
+11. Operational feasibility
+
+- Turnover
+- Average number of open positions
+- Average daily signals
+- Liquidity and capacity estimate
+- Capital requirement estimate
+- Days-to-liquidate estimate
+- Execution practicality score
+
+12. Benchmark and baseline comparison
+
+- Benchmark return comparison
+- Benchmark drawdown comparison
+- Equal-weight universe comparison
+- Buy-and-hold comparison
+- Simple baseline strategy comparison
+- Random-entry baseline comparison, if configured
+
+13. Artifacts
+
+- Equity curve
+- Drawdown curve
+- Trade ledger
+- Position ledger
+- Signal ledger
+- Cost ledger
+- Regime performance table
+- Reproducibility snapshot
+- Backtest configuration snapshot
+- Data quality report
+- Bias check report
+
+14. System recommendation
+
+- REJECT
+- NEEDS_RULE_CLARIFICATION
+- RESEARCH_ONLY
+- RESEARCH_PROMISING
+- PAPER_TRADING_READY
+- EXTERNAL_DEPLOYMENT_READY
+- CAPITAL_ALLOCATION_CANDIDATE
+- UNDER_REVIEW
+
+The recommendation must include explicit reasons and must not imply guaranteed profitability.
+
+===========================================================
+PORTFOLIO-LEVEL EVALUATION
+===========================================================
+
+Every strategy must be evaluated:
+
+1. Individually
+2. In portfolio context
+
+Portfolio simulation must include:
+
+- Individual equity curve
+- Portfolio equity curve
+- Correlation matrix
+- Marginal Sharpe contribution
+- Aggregate drawdown impact
+- Capital allocation scenarios
+- Sector concentration interaction
+- Universe overlap analysis
+- Turnover impact
+- Transaction cost impact
+- Liquidity and capacity constraints
+- Risk-of-ruin analysis
+- Drawdown survival analysis
+
+Approval requires portfolio-context validation.
+
+===========================================================
+RECONCILIATION AND DRIFT FRAMEWORK
+===========================================================
+
+External alerts must be reconciled analytically.
+
+For each received alert, recompute the expected signal using:
+
+- Signal contract
+- Rule expression
+- Universe definition
+- Evaluation frequency
+- Data normalization assumptions
+- Feature dependencies
+- Data snapshot
+
+Compare expected signal vs received alert.
+
+Drift tolerance logic must be:
+
+- Configurable
+- Versioned
+- Empirically tunable
+- Not hard-coded at design stage
+
+Tolerance dimensions:
+
+- Timing tolerance
+- Indicator comparison tolerance
+- Universe consistency tolerance
+- Data discrepancy classification
+- Missing alert tolerance
+- Extra alert tolerance
+- Symbol mismatch tolerance
+- Price source mismatch tolerance
+
+Drift severity levels:
+
+1. INFORMATIONAL
+
+- Log only
+
+2. WARNING
+
+- Notify user
+- Continue monitoring
+
+3. CRITICAL
+
+- Transition strategy to UNDER_REVIEW
+- Create audit entry
+- Require human review
+
+Tolerance parameters should evolve using empirical reconciliation history.
+
+===========================================================
+COMPUTE BUDGET GUARDRAILS
+===========================================================
+
+Budgets exist at three levels:
+
+1. GLOBAL SYSTEM LEVEL
+
+- Monthly compute ceiling
+- Max concurrent jobs
+- Storage quota
+- API/data provider quota
+
+2. LINEAGE LEVEL
+
+- Max child strategies
+- Recursion depth
+- Aggregate compute cap
+- Aggregate optimization cap
+
+3. STRATEGY LEVEL
+
+- Backtest run limit
+- Optimization run limit
+- Monte Carlo limit
+- CPU-hour cap
+- Storage cap
+
+Budget hierarchy:
+
+Global -> Lineage -> Strategy
+
+The orchestration layer must enforce these budgets automatically.
+
+Exploration mode allows temporary compute expansion.
+
+Exploration mode must require:
+
+- Explicit user activation
+- Human justification
+- Time-bound expiration
+- Budget delta
+- Audit log entry
+- Automatic return to normal enforcement
+
+===========================================================
+REPRODUCIBILITY SNAPSHOT
+===========================================================
+
+For every backtest, optimization, approval, deployment decision, and capital allocation recommendation, store:
+
+- Signal contract version
+- Universe version
+- Data snapshot ID
+- Code version hash
+- Backtest engine version
+- Library versions
+- Parameter snapshot
+- Random seed
+- Feature snapshot
+- Environment snapshot
+- Container image hash
+- Cost model version
+- Benchmark version
+- Bias check version
+- Execution timestamp
+- Result artifact ID
+
+Reproducibility means:
+
+Same inputs + same versions + same seed = same outputs.
+
+===========================================================
+STRATEGY DECAY AND RETIREMENT
+===========================================================
+
+Each strategy must define decay criteria.
+
+Examples:
+
+- Rolling Sharpe deterioration
+- Persistent drawdown
+- Drift frequency escalation
+- Capital efficiency decline
+- Regime sensitivity breakdown
+- Excessive false alerts
+- Portfolio contribution decline
+- Liquidity deterioration
+- Benchmark underperformance
+- Forward-test degradation
+
+Retirement may be:
+
+- Automatic
+- Human-decided
+- Scheduled-review-based
+
+Retirement requires:
+
+- Logged rationale
+- Final performance snapshot
+- Reconciliation history
+- Portfolio impact summary
+- Human approval, unless automatic retirement rules were pre-approved
+
+===========================================================
+HUMAN ARBITRATION LAYER
+===========================================================
+
+Automation proposes.
+Humans arbitrate.
+
+Humans may override:
+
+- Extracted rule interpretation
+- Portability status
+- Drift classification
+- Budget enforcement
+- Lifecycle transitions
+- Deployment approval
+- Capital allocation recommendation
+- Retirement decisions
+
+Overrides must:
+
+- Require justification
+- Be logged
+- Be versioned
+- Be auditable
+- Optionally expire
+
+===========================================================
+SECURITY AND ACCESS CONTROL
+===========================================================
+
+The platform must include product-grade security foundations:
+
+- User authentication
+- Role-based access control
+- Tenant isolation, if multi-tenant
+- API authorization
+- Secrets management
+- Audit logging
+- Immutable governance events
+- Secure object storage access
+- Data export controls
+
+Sensitive credentials and vendor API keys must never be stored in plaintext.
+
+===========================================================
+UNIFIED CONTROL CENTER
+===========================================================
+
+Build a UI with the following sections:
+
+1. Strategy Funnel Dashboard
+
+- New strategies captured
+- Strategies awaiting clarification
+- Strategies rejected
+- Strategies in backtest
+- Strategies approved
+- Strategies under review
+- Top-ranked strategies
+
+2. Portfolio Overview
+
+- Aggregate equity curve
+- Portfolio Sharpe
+- Drawdown
+- Strategy contribution
+- Correlation heatmap
+- Sector exposure
+- Capital allocation
+- Risk-of-ruin estimate
+
+3. Strategy Registry
+
+- Strategy name
+- Source
+- Lifecycle state
+- Portability status
+- Universe
+- Evaluation frequency
+- Drift status
+- Budget usage
+- Bias status
+- Data quality status
+- Portfolio score
+
+4. Strategy Detail View
+
+Tabs:
+
+A. Source and Extraction
+B. Signal Contract
+C. Universe Definition
+D. Dependency Graph
+E. Research Results
+F. Backtest Report
+G. Benchmark Comparison
+H. Portfolio Impact
+I. Paper Trading / Forward Testing
+J. Deployment and Reconciliation
+K. Governance and Budget Usage
+L. Reproducibility Snapshot
+M. Bias and Data Quality
+N. Retirement / Decay Criteria
+
+===========================================================
+LEAN CLOUD-NATIVE ARCHITECTURE
+===========================================================
+
+Use a lean modular architecture.
+
+Preferred stack:
+
+- FastAPI backend
+- React or Next.js frontend
+- PostgreSQL database
+- Object storage for artifacts
+- Redis or lightweight queue, if needed
+- Docker Compose for local and lean deployment
+- Optional managed PostgreSQL and object storage for growth mode
+
+Core modules:
+
+1. Source Intake Service
+2. Strategy Extraction Service
+3. Signal Contract Engine
+4. Universe Manager
+5. Data Service
+6. Data Quality Service
+7. Feature Engine
+8. Dependency Graph Engine
+9. Research Engine
+10. Backtest Engine
+11. Cost and Slippage Engine
+12. Benchmark Engine
+13. Bias Detection Engine
+14. Portfolio Simulator
+15. Risk and Capital Allocation Engine
+16. Paper Trading / Forward Test Engine
+17. Reconciliation Engine
+18. Drift Classifier
+19. Budget Enforcement Engine
+20. Strategy Registry
+21. Environment Snapshot Manager
+22. Governance and Audit Service
+23. Explainability Engine
+24. UI Backend API
+25. Web Control Center
+
+No tick streaming.
+No broker execution.
+No high-frequency infrastructure.
+
+===========================================================
+DATABASE DESIGN REQUIREMENTS
+===========================================================
+
+Design PostgreSQL schemas for:
+
+- users
+- roles
+- user_roles
+- sources
+- strategy_ideas
+- strategies
+- signal_contracts
+- universes
+- universe_versions
+- features
+- data_sources
+- data_snapshots
+- data_quality_checks
+- data_dependencies
+- dependency_graph_nodes
+- dependency_graph_edges
+- cost_models
+- tax_models
+- slippage_models
+- benchmarks
+- baseline_strategies
+- bias_checks
+- backtest_runs
+- backtest_reports
+- trade_ledgers
+- position_ledgers
+- signal_ledgers
+- cost_ledgers
+- optimization_runs
+- robustness_tests
+- regime_definitions
+- regime_results
+- portfolio_evaluations
+- capital_allocation_runs
+- paper_trading_runs
+- forward_test_events
+- external_alerts
+- reconciliation_events
+- drift_events
+- budget_policies
+- budget_usage
+- exploration_mode_sessions
+- lifecycle_events
+- human_overrides
+- explainability_reasons
+- reproducibility_snapshots
+- artifacts
+- retirement_events
+- audit_log
+
+Use UUID primary keys.
+Use JSONB where flexible structured rules are needed.
+Use version_hash fields for reproducibility.
+Use created_at and updated_at timestamps.
+Use immutable audit logs for governance events.
+
+===========================================================
+API DESIGN REQUIREMENTS
+===========================================================
+
+Design API endpoints for:
+
+- Source intake
+- Strategy extraction
+- Human rule clarification
+- Signal contract CRUD
+- Universe management
+- Data quality checks
+- Backtest execution
+- Backtest report retrieval
+- Benchmark comparison
+- Bias check retrieval
+- Robustness testing
+- Portfolio evaluation
+- Paper trading / forward testing
+- External alert ingestion
+- Reconciliation events
+- Drift classification
+- Budget status
+- Exploration mode activation
+- Lifecycle transition
+- Human override
+- Reproducibility snapshot retrieval
+- Artifact download
+- Audit log search
+
+APIs must be versioned.
+All governance-changing APIs must create audit log entries.
+
+===========================================================
+DELIVERABLES
+===========================================================
+
+Generate the following:
+
+1. High-level architecture diagram using Mermaid
+2. Strategy funnel workflow
+3. Signal contract JSON schema
+4. Universe definition schema
+5. Dependency graph schema
+6. Data quality and vendor governance model
+7. Bias detection model
+8. India-specific cost, tax, and slippage model
+9. Benchmark and baseline comparison model
+10. Risk management and capital allocation model
+11. Backtesting result schema and report design
+12. Reconciliation workflow model
+13. Drift tolerance and severity model
+14. Budget hierarchy enforcement design
+15. Exploration mode design
+16. Reproducibility snapshot schema
+17. Portfolio simulation framework
+18. Paper trading / forward testing framework
+19. Strategy lifecycle transition map
+20. PostgreSQL database schema
+21. API endpoint design
+22. UI page and component breakdown
+23. GitHub project decomposition:
+    - Epics
+    - Stories
+    - Tasks
+24. MVP implementation roadmap
+25. Suggested folder structure
+26. Testing strategy
+27. Security and access-control design
+28. Compliance and licensing considerations
+29. Risk register and mitigations
+
+===========================================================
+MVP IMPLEMENTATION EXPECTATIONS
+===========================================================
+
+If asked to implement, build the system incrementally.
+
+Start with MVP:
+
+1. Strategy intake
+2. Signal contract creation
+3. Universe definition
+4. Strategy registry
+5. Data snapshot tracking
+6. Data quality check placeholders
+7. Simple backtest runner
+8. Backtest result report
+9. India-specific cost model
+10. Benchmark comparison
+11. Bias check placeholders
+12. Portfolio evaluation placeholder
+13. Paper trading / forward testing model
+14. Reconciliation event model
+15. Drift classification
+16. Audit log
+17. Explainable rejection reasons
+18. Basic dashboard
+
+Prioritize deterministic schemas and workflows before advanced analytics.
+
+Use clean architecture principles.
+Keep modules loosely coupled.
+Make all important state transitions auditable.
+Avoid hard-coded tolerance values.
+Avoid hidden assumptions.
+Design for local Docker Compose first, then cloud growth.
+
+===========================================================
+TESTING STRATEGY
+===========================================================
+
+Testing must cover:
+
+- Signal contract validation
+- Universe reconstruction
+- Rule expression evaluation
+- Data quality checks
+- Cost model calculations
+- Bias detection checks
+- Backtest determinism
+- Reproducibility snapshots
+- Portfolio calculations
+- Drift classification
+- Budget enforcement
+- Lifecycle transition rules
+- Human override auditing
+- API authorization
+
+Include golden test datasets for deterministic backtest verification.
+
+===========================================================
+OUTPUT STYLE FOR THE LLM
+===========================================================
+
+Be practical and implementation-oriented.
+
+Do not give only abstract architecture.
+Provide concrete schemas, workflows, APIs, database tables, and project tasks.
+
+Where assumptions are required, state them clearly.
+
+Design this as a disciplined, portable, deterministic, universe-aware, bias-aware, cost-controlled, profit-seeking Quant Research Brain with a scalable online strategy funnel, adaptive governance, reproducibility, portfolio awareness, explainability, and strong reconciliation safeguards.
